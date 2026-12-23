@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abriendo la carta...</title>
+<style>
+  body { font-family: system-ui, sans-serif; background: #14100d; color: #f3ebe0; margin: 0; padding: 20px;
+         min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; }
+  a { color: #e8591a; font-weight: 600; }
+</style>
+</head>
+<body>
+  <p id="msg">Abriendo la carta…<br><br><a id="link" href="#">Si no se abre sola, tocá acá</a></p>
+
+  <script>
+    // ⬇️ CAMBIÁ SOLO ESTE LINK cuando quieras que el QR / NFC apunte a otro lado
+    const DESTINO = "https://drive.google.com/file/d/18fx-72AEO_zY9TnnOyzNMWQwpyD4DwJr/view?usp=sharing";
+
+    if (DESTINO.includes("PEGA_ACA")) {
+      document.getElementById("msg").textContent = "Todavía falta cargar el link de la carta.";
+    } else {
+      document.getElementById("link").href = DESTINO;
+      location.replace(DESTINO);
+    }
+  </script>
+</body>
+</html>
